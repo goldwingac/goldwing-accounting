@@ -10,6 +10,7 @@ const Input = ({
   placeholder,
   error,
   required,
+  ...rest
 }) => {
   return (
     <div className={`main-form-input main-form-input-${size}`}>
@@ -29,6 +30,7 @@ const Input = ({
         placeholder={placeholder}
         aria-required={required}
         required={required}
+        {...rest}
       />
     </div>
   );
