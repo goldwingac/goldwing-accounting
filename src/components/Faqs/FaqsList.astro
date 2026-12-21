@@ -43,3 +43,35 @@ const { sections } = Astro.props.data;
     <img src={angleBrush.src} alt="" />
   </div>
 </div>
+
+<script>
+  // 🟡 UPDATED - START: open and close FAQ categories with the keyboard
+  // The click handling itself is in Category.astro.
+  const faqs = document.querySelector(".faqs");
+  const titleClass = ".faqs-section-category-title";
+
+  // Tells screen readers if a category is open, and keeps the Tab key
+  // out of the hidden questions in closed ones.
+  const updateCategory = (title) => {
+    const category = title.closest(".faqs-section-category");
+    const isOpen = category.classList.contains("open");
+    title.setAttribute("aria-expanded", String(isOpen));
+    category.querySelector(".faqs-section-category-content").inert = !isOpen;
+  };
+
+  faqs.querySelectorAll(titleClass).forEach(updateCategory);
+
+  // Enter and Space do the same thing as a mouse click.
+  faqs.addEventListener("keydown", (event) => {
+    const title = event.target.closest(titleClass);
+    if (!title || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault(); // Stops Space from scrolling the page
+    if (!event.repeat) title.click();
+  });
+
+  faqs.addEventListener("click", (event) => {
+    const title = event.target.closest(titleClass);
+    if (title) updateCategory(title);
+  });
+  // 🟡 UPDATED - END
+</script>
