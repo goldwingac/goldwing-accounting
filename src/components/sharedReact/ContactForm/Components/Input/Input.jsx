@@ -16,7 +16,7 @@ const Input = ({
     <div className={`main-form-input main-form-input-${size}`}>
       <label htmlFor={id}>
         {label}
-        {required && <span className="required">&#42;</span>}
+        {required && <span className="required">&#42; required</span>}
         <span className={`error-message ${error ? " error-active" : ""}`}>
           {error?.message}
         </span>
