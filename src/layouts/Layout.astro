@@ -59,17 +59,16 @@ const baseUrl = Astro.url ? Astro.url : baseData.url;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imgSrc} />
     <meta name="twitter:image:alt" content={description} />
-
     <!-- Google tag (gtag.js) -->
     <script
       is:inline
       src="https://www.googletagmanager.com/gtag/js?id=G-MNVT6SY7DF"></script>
+
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
-      // Set everything to decline by default //
       gtag("consent", "default", {
         ad_storage: "denied",
         analytics_storage: "denied",
@@ -79,14 +78,6 @@ const baseUrl = Astro.url ? Astro.url : baseData.url;
       });
       gtag("js", new Date());
       gtag("config", "G-MNVT6SY7DF");
-    </script>
-
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-
       // global function so that it can be called from anywhere
       // Updates consent for GA4 to granted if called
       window.consentGranted = function () {
@@ -104,9 +95,7 @@ const baseUrl = Astro.url ? Astro.url : baseData.url;
       // Should be either "granted" or "denied"
       window.getCookieConsent = function () {
         try {
-          const consent = document.cookie.match(
-            /gwa-cookie-consent=([^;]+)/,
-          )[1];
+          const consent = document.cookie.match(/cookie-consent=([^;]+)/)[1];
           return consent;
         } catch (error) {
           return "unk";
@@ -114,8 +103,6 @@ const baseUrl = Astro.url ? Astro.url : baseData.url;
       };
 
       if (window.getCookieConsent() == "granted") {
-        // If cookies already approved, set that
-        console.log("default set to granted");
         gtag("consent", "default", {
           ad_storage: "granted",
           analytics_storage: "granted",
@@ -124,8 +111,6 @@ const baseUrl = Astro.url ? Astro.url : baseData.url;
           security_storage: "granted",
         });
       } else {
-        // default all to 'denied'.
-        console.log("default set to denied");
         gtag("consent", "default", {
           ad_storage: "denied",
           analytics_storage: "denied",
@@ -135,7 +120,6 @@ const baseUrl = Astro.url ? Astro.url : baseData.url;
         });
       }
     </script>
-
     <slot name="head" />
   </head>
   <body>
