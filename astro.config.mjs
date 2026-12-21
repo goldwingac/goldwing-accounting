@@ -13,7 +13,7 @@ export default defineConfig({
   site: "https://goldwingac.com/",
   integrations: [react(), sitemap()],
   image: {
-    domains: ["goldwing.swbdatabases3.com/"],
+    domains: ["database.goldwingac.com/"],
     remotePatterns: [{ protocol: "https" }],
   },
 });
