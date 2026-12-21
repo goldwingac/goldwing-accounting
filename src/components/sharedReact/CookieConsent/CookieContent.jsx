@@ -30,17 +30,17 @@ const CookieConsent = () => {
   }, []);
 
   const banner = isMounted ? (
-    <div>
-      <div
-        id="cookie-banner"
-        className={`${cookies === "granted" || cookies === "denied" ? "hidden" : ""} cookie-banner-container`}
-      >
-        <div className="">
+    <div
+      className={`${cookies === "granted" || cookies === "denied" ? "hidden" : ""} cookie-banner-wrapper`}
+    >
+      <div id="cookie-banner" className={`cookie-banner-container`}>
+        <div className="cookie-banner-container-wrapper">
           <p className="">
-            We use Google Analytics to understand website usage and improve
-            performance. You can manage your analytics preferences below.{" "}
-            <a className="" href="/privacy-policy">
-              Learn more in our Privacy Policy & Terms of Use.
+            We use cookies to make your experience even better and to analyze
+            our website traffic. By clicking "Accept", you consent to our use of
+            cookies. To learn more, see our{" "}
+            <a className="" href="/privacy-policy/">
+              Privacy Policy.
             </a>
           </p>
 
@@ -49,14 +49,12 @@ const CookieConsent = () => {
               Accept
             </button>
             <button className="" onClick={handleDecline}>
-              Disable Analytics
+              Decline
             </button>
           </div>
         </div>
+        <div className="cookie-banner-overlay"></div>
       </div>
-      <div
-        className={`${cookies === "granted" || cookies === "denied" ? "hidden" : ""} cookie-banner-overlay`}
-      />
     </div>
   ) : null;
 
