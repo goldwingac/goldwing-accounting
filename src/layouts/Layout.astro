@@ -24,6 +24,11 @@ const title = metaTitle ? metaTitle : baseData.title;
 const description = metaDescription ? metaDescription : baseData.description;
 const imgSrc = metaImg ? metaImg : baseData.siteImg;
 const baseUrl = Astro.url ? Astro.url : baseData.url;
+
+// 🟡 UPDATED 1 of 3 - START: full image address (https://goldwingac.com/...) for link previews
+const fullImgSrc = imgSrc ? new URL(imgSrc, baseUrl).href : imgSrc;
+// 🟡 UPDATED 1 of 3 - END
+
 // Organization schema is output by MainLogo (it has the real logo from WP)
 ---
 
@@ -47,7 +52,8 @@ const baseUrl = Astro.url ? Astro.url : baseData.url;
     <meta property="og:url" content={baseUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={imgSrc} />
+    {/* 🟡 UPDATED 2 of 3: imgSrc is now fullImgSrc (here and in twitter:image below) */}
+    <meta property="og:image" content={fullImgSrc} />
     <meta property="og:image:alt" content={description} />
     <meta property="og:site_name" content={baseData.title} />
     <meta property="og:locale" content="en_CA" />
@@ -57,39 +63,15 @@ const baseUrl = Astro.url ? Astro.url : baseData.url;
     <meta name="twitter:url" content={baseUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imgSrc} />
+    <meta name="twitter:image" content={fullImgSrc} />
     <meta name="twitter:image:alt" content={description} />
+    {/* 🟡 UPDATED 3 of 3 - START: Google Analytics now checks the cookie choice first, and no longer slows the page */}
     <!-- Google tag (gtag.js) -->
-    <script
-      is:inline
-      src="https://www.googletagmanager.com/gtag/js?id=G-MNVT6SY7DF"></script>
-
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
-      gtag("consent", "default", {
-        ad_storage: "denied",
-        analytics_storage: "denied",
-        functionality_storage: "denied",
-        personalization_storage: "denied",
-        security_storage: "denied",
-      });
-      gtag("js", new Date());
-      gtag("config", "G-MNVT6SY7DF");
-      // global function so that it can be called from anywhere
-      // Updates consent for GA4 to granted if called
-      window.consentGranted = function () {
-        console.log("consent granted");
-        gtag("consent", "update", {
-          ad_storage: "granted",
-          analytics_storage: "granted",
-          functionality_storage: "granted",
-          personalization_storage: "granted",
-          security_storage: "granted",
-        });
-      };
 
       // Returns value of a cookie named 'cookie-consent'
       // Should be either "granted" or "denied"
@@ -102,24 +84,38 @@ const baseUrl = Astro.url ? Astro.url : baseData.url;
         }
       };
 
-      if (window.getCookieConsent() == "granted") {
-        gtag("consent", "default", {
+      // Use the visitor's saved choice before Google Analytics starts.
+      // Anyone who hasn't accepted is treated as "denied".
+      var savedConsent =
+        window.getCookieConsent() === "granted" ? "granted" : "denied";
+
+      gtag("consent", "default", {
+        ad_storage: savedConsent,
+        analytics_storage: savedConsent,
+        functionality_storage: savedConsent,
+        personalization_storage: savedConsent,
+        security_storage: savedConsent,
+      });
+      gtag("js", new Date());
+      gtag("config", "G-MNVT6SY7DF");
+
+      // Called by the cookie banner when someone clicks Accept
+      window.consentGranted = function () {
+        gtag("consent", "update", {
           ad_storage: "granted",
           analytics_storage: "granted",
           functionality_storage: "granted",
           personalization_storage: "granted",
           security_storage: "granted",
         });
-      } else {
-        gtag("consent", "default", {
-          ad_storage: "denied",
-          analytics_storage: "denied",
-          functionality_storage: "denied",
-          personalization_storage: "denied",
-          security_storage: "denied",
-        });
-      }
+      };
     </script>
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-MNVT6SY7DF"></script>
+    {/* 🟡 UPDATED 3 of 3 - END */}
+
     <slot name="head" />
   </head>
   <body>
