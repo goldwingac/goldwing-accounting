@@ -47,25 +47,29 @@
 
   p {
     @extend .p-one;
+    color: $whiteColor;
   }
 
   a {
     @extend .p-one;
-    font-weight: bold;
-    color: rgba($secondaryColor, 1);
+     color: $whiteColor;
 
     &:hover {
-      color: $accentColor;
+      color: $primaryColor;
     }
   }
 
   button {
     @extend .btn;
-    @extend .btn-one;
+    @extend .btn-two;
+    margin-bottom: 2.5rem;
+
+    @media (min-width: 768px) {
+      margin-bottom: 0;
+    }
 
     &:nth-of-type(2) {
-      margin-top: 3rem;
-      @media (min-width: 768px) {
+      @media (min-width: 499px) {
         margin-left: 1rem;
       }
     }
