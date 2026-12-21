@@ -7,33 +7,28 @@ const CookieConsent = () => {
 
   const handleAccept = () => {
     setCookies("granted");
-    // accepted cookie lasts for a year
     let d = new Date();
     let oneYear = new Date(d.getFullYear() + 1, d.getMonth(), d.getDate());
-    document.cookie =
-      "gwa-cookie-consent=granted; expires=" + oneYear + "; path=/";
-    consentGranted();
+    document.cookie = "cookie-consent=granted; expires=" + oneYear + "; path=/";
+    window.consentGranted();
   };
 
   const handleDecline = () => {
     setCookies("denied");
     // declined cookie only lasts for the session
-    document.cookie = "gwa-cookie-consent=denied; path=/";
+    document.cookie = "cookie-consent=denied; path=/";
   };
 
-  // this waits to load the cookie banner until the component is mounted
-  // so that there is not a component flash
   useEffect(() => {
     setIsMounted(true);
-    // get cookie approval after component is mounted
-    setCookies(getCookieConsent());
+    setCookies(window.getCookieConsent());
   }, []);
 
   const banner = isMounted ? (
     <div
       className={`${cookies === "granted" || cookies === "denied" ? "hidden" : ""} cookie-banner-wrapper`}
     >
-      <div id="cookie-banner" className={`cookie-banner-container`}>
+      <div className={`cookie-banner-container`}>
         <div className="cookie-banner-container-wrapper">
           <p className="">
             We use cookies to make your experience even better and to analyze
@@ -61,4 +56,4 @@ const CookieConsent = () => {
   return banner;
 };
 
-export default CookieConsent;
+export default CookieConsent
