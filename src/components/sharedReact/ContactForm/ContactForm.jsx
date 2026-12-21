@@ -14,6 +14,14 @@ import Textarea from "./Components/Textarea/Textarea.jsx";
 
 import "./contactForm.scss";
 
+// Formats digits as (780) 555-1234 while the user types.
+const formatPhone = (value) => {
+  const d = value.replace(/\D/g, "").slice(0, 10);
+  if (d.length < 4) return d;
+  if (d.length < 7) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+};
+
 const ContactForm = () => {
   const [formData, setFormData] = useState({
     firstName: "",
@@ -70,13 +78,18 @@ const ContactForm = () => {
             )}
           />
           <Input
-            handler={(event) => handleOnChange(event, setFormData, formData)}
+            handler={(event) =>
+              setFormData({ ...formData, phone: formatPhone(event.target.value) })
+            }
             value={formData.phone}
             label="Phone Number"
             id="phone"
-            type="text"
+            type="tel"
+            inputMode="tel"
+            pattern="\(\d{3}\) \d{3}-\d{4}"
+            title="Please enter a 10-digit phone number, e.g. (780) 555-1234"
             size="half"
-            placeholder="Phone Number"
+            placeholder="(780) 555-1234"
             required={true}
             error={formStatus.errors.find((error) => error.idref === "phone")}
           />
